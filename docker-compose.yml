@@ -1,0 +1,17 @@
+services:
+  webrecon-cli:
+    build: .
+    image: webrecon:latest
+    volumes:
+      - ./reports:/work
+    profiles: ["cli"]
+
+  webrecon-web:
+    build: .
+    image: webrecon:latest
+    entrypoint: ["python", "-m", "webrecon.web"]
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./reports:/work
+    profiles: ["web"]

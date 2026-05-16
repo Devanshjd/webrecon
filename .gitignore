@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# scan artifacts
+*.json
+*.html
+audit.log
+reports/
+scope.txt
+
+# allow these template-ish files back in
+!docker-compose.yml
+
+# ide
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# secrets + local data
+.env
+.env.local
+*.db
+*.sqlite
+reports/
+audit.log
+
+# editor
+.vscode/
+.idea/
+.DS_Store

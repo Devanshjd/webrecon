@@ -4,6 +4,8 @@ A modular async web security scanner. Runs 11 modules (passive recon + active pr
 
 > ⚠️ Only run against targets you own or have written authorization to test. The `--authorize` flag (or a `scope.txt` allow-list) is required for every scan.
 
+> 📦 **[Pentora](pentora/)** — the multi-tenant SaaS product built on top of this engine: Next.js marketing site + dashboard, FastAPI backend, Clerk/Stripe-ready. See `pentora/README.md`.
+
 ## Features
 
 ### Scanning

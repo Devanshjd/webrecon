@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root { color-scheme: dark; }
+
+html, body { background: #070709; color: #ededf2; }
+
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* selection */
+::selection { background: #5eead4; color: #070709; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0c0c10; }
+::-webkit-scrollbar-thumb { background: #1f1f29; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2a36; }
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(94,234,212,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94,234,212,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #ededf2 0%, #5eead4 60%, #ededf2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow {
+  box-shadow: 0 0 80px -10px rgba(94,234,212,0.45);
+}

@@ -6,15 +6,30 @@ __pycache__/
 .venv/
 venv/
 
-# scan artifacts
-*.json
-*.html
+# webrecon scan artifacts (root-level only — don't block project files in subdirs)
+/*.json
+/*.html
+/report.json
+/report.html
 audit.log
 reports/
 scope.txt
 
-# allow these template-ish files back in
-!docker-compose.yml
+# node / next
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# pentora local data
+pentora.db
+*.sqlite
+
+# secrets
+.env
+.env.local
 
 # ide
 .vscode/

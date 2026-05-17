@@ -30,6 +30,7 @@ class TargetOut(BaseModel):
     label: str
     verified: bool
     verification_token: str
+    schedule: str = "off"
     created_at: datetime
 
 

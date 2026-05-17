@@ -1,9 +1,11 @@
+import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
 from .db import init_db
-from .routers import me, targets, scans, apikeys, billing
+from .routers import me, targets, scans, apikeys, billing, org
+from .services.scheduler import loop as scheduler_loop
 
 
 app = FastAPI(title="Pentora API", version="0.1.0")
@@ -18,8 +20,9 @@ app.add_middleware(
 
 
 @app.on_event("startup")
-def on_startup():
+async def on_startup():
     init_db()
+    asyncio.create_task(scheduler_loop())
 
 
 @app.get("/healthz")
@@ -28,6 +31,7 @@ def healthz():
 
 
 app.include_router(me.router)
+app.include_router(org.router)
 app.include_router(targets.router)
 app.include_router(scans.router)
 app.include_router(apikeys.router)

@@ -66,6 +66,22 @@ async def verify_target(target_id: int, org: models.Org = Depends(current_org), 
     return t
 
 
+@router.put("/{target_id}/schedule")
+def set_schedule(target_id: int, schedule: str,
+                 org: models.Org = Depends(current_org), db: Session = Depends(get_db)):
+    if schedule not in ("off", "daily", "weekly"):
+        raise HTTPException(400, "schedule must be off|daily|weekly")
+    if schedule != "off" and org.plan == "free":
+        raise HTTPException(403, "scheduled scans require a paid plan")
+    t = db.get(models.Target, target_id)
+    if not t or t.org_id != org.id:
+        raise HTTPException(404)
+    t.schedule = schedule
+    db.commit()
+    db.refresh(t)
+    return t
+
+
 @router.delete("/{target_id}")
 def delete_target(target_id: int, org: models.Org = Depends(current_org), db: Session = Depends(get_db)):
     t = db.get(models.Target, target_id)

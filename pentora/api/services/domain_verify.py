@@ -43,8 +43,27 @@ async def check_http(url: str, token: str) -> bool:
     return False
 
 
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
+
+
+def is_local(host: str) -> bool:
+    """Loopback / RFC1918 / *.local — safe to auto-verify."""
+    if not host:
+        return False
+    h = host.lower()
+    if h in LOCAL_HOSTS or h.endswith(".local") or h.endswith(".localhost"):
+        return True
+    # private IPv4 ranges
+    if h.startswith(("10.", "192.168.", "172.16.", "172.17.", "172.18.", "172.19.",
+                     "172.2", "172.30.", "172.31.")):
+        return True
+    return False
+
+
 async def verify(url: str, token: str) -> tuple[bool, str]:
     host = parse_host(url)
+    if is_local(host):
+        return True, "local/private network (auto-verified)"
     if await check_dns(host, token):
         return True, "DNS TXT record"
     if await check_http(url, token):

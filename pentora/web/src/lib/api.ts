@@ -47,12 +47,22 @@ export const api = {
   deleteApiKey: (id: number) => req<void>("DELETE", `/api-keys/${id}`),
   checkout:     (plan: string) => req<{ url: string }>("POST", "/billing/checkout", { plan }),
   portal:       () => req<{ url: string }>("POST", "/billing/portal"),
+
+  setSchedule:  (id: number, schedule: string) => req<Target>("PUT", `/targets/${id}/schedule?schedule=${schedule}`),
+
+  members:      () => req<Member[]>("GET", "/org/members"),
+  invite:       (email: string, role = "member") => req<Member>("POST", "/org/invite", { email, role }),
+  removeMember: (uid: string) => req<void>("DELETE", `/org/members/${uid}`),
+  notifs:       () => req<Notifications>("GET", "/org/notifications"),
+  saveNotifs:   (body: Partial<Notifications>) => req<Notifications>("PUT", "/org/notifications", body),
 };
 
 // types
 export type Org = { id: number; name: string; slug: string; plan: string };
 export type UserMe = { id: string; email: string; name: string; orgs: Org[] };
-export type Target = { id: number; url: string; label: string; verified: boolean; verification_token: string; created_at: string };
+export type Target = { id: number; url: string; label: string; verified: boolean; verification_token: string; schedule?: string; created_at: string };
+export type Member = { user_id: string; email: string; name: string; role: string };
+export type Notifications = { slack_webhook_url: string; notify_email_on_scan_done: boolean; notify_email_on_high_finding: boolean };
 export type Scan = { id: number; target_id: number; state: string; risk_score: number; modules: string; started_at: string; finished_at?: string; duration_s: number; summary: Record<string, number>; error?: string };
 export type Finding = { id: number; module: string; title: string; severity: string; target: string; description: string; evidence: string; remediation: string; cwe: string; owasp: string; compliance: string[]; references: string[] };
 export type ScanDetail = Scan & { findings: Finding[] };

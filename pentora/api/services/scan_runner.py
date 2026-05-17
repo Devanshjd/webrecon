@@ -14,6 +14,7 @@ from webrecon.modules import ALL_MODULES, MODULES_BY_NAME  # noqa: E402
 
 from ..db import SessionLocal
 from .. import models
+from .notify import notify_scan_done
 
 
 async def run_scan(scan_id: int):
@@ -64,6 +65,10 @@ async def run_scan(scan_id: int):
                 fingerprint=f.fingerprint(),
             ))
         db.commit()
+        try:
+            await notify_scan_done(scan_id)
+        except Exception:
+            pass
     except Exception as e:
         scan = db.get(models.Scan, scan_id)
         if scan:

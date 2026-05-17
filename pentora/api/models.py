@@ -26,6 +26,12 @@ class Org(Base):
     plan: Mapped[str] = mapped_column(String, default="free")            # free|starter|pro|team
     stripe_customer_id: Mapped[str] = mapped_column(String, default="")
     stripe_subscription_id: Mapped[str] = mapped_column(String, default="")
+
+    # notifications
+    slack_webhook_url: Mapped[str] = mapped_column(String, default="")
+    notify_email_on_scan_done: Mapped[bool] = mapped_column(Boolean, default=True)
+    notify_email_on_high_finding: Mapped[bool] = mapped_column(Boolean, default=True)
+
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
     members: Mapped[list["Membership"]] = relationship(back_populates="org", cascade="all, delete-orphan")
@@ -52,6 +58,9 @@ class Target(Base):
     label: Mapped[str] = mapped_column(String, default="")
     verified: Mapped[bool] = mapped_column(Boolean, default=False)
     verification_token: Mapped[str] = mapped_column(String, default="")
+    # scheduled scans
+    schedule: Mapped[str] = mapped_column(String, default="off")        # off|daily|weekly
+    last_scheduled_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
     org: Mapped[Org] = relationship(back_populates="targets")

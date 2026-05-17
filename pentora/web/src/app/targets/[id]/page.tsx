@@ -31,6 +31,12 @@ export default function TargetDetail() {
     } catch (e: any) { setErr(e.message); setBusy(false); }
   }
 
+  async function changeSchedule(v: string) {
+    if (!t) return;
+    try { setT(await api.setSchedule(t.id, v)); }
+    catch (e: any) { setErr(e.message); }
+  }
+
   if (!t) return <AppShell><p className="text-ink-500">{err || "Loading…"}</p></AppShell>;
 
   return (
@@ -82,6 +88,22 @@ export default function TargetDetail() {
               <p className="mt-1 text-xs text-ink-500">e.g. <code>all</code>, or <code>headers,cors,sqli-basic</code></p>
             </div>
             <Btn onClick={scan} disabled={busy}>{busy ? "Queueing…" : "Start scan"}</Btn>
+          </div>
+        </Card>
+      )}
+
+      {t.verified && (
+        <Card className="mb-6">
+          <CardHeader title="Schedule" subtitle="Re-scan automatically on a recurring basis (paid plans)." />
+          <div className="flex flex-wrap items-center gap-3 p-6">
+            {["off", "daily", "weekly"].map(s => (
+              <button key={s} onClick={() => changeSchedule(s)}
+                className={`rounded-full px-4 py-1.5 text-sm transition ${
+                  t.schedule === s ? "bg-accent text-ink-950" : "border border-white/10 bg-white/5 text-ink-300 hover:bg-white/10"
+                }`}>
+                {s}
+              </button>
+            ))}
           </div>
         </Card>
       )}

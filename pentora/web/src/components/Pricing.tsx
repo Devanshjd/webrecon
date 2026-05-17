@@ -98,7 +98,7 @@ export default function Pricing() {
                 ))}
               </ul>
               <a
-                href="#cta"
+                href="/sign-up"
                 className={`mt-auto inline-flex items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold transition ${
                   t.highlight
                     ? "bg-accent text-ink-950 hover:bg-accent-glow"
@@ -112,7 +112,7 @@ export default function Pricing() {
         </div>
 
         <p className="mt-10 text-center text-sm text-ink-500">
-          Need more? <a href="#cta" className="text-accent hover:underline">Talk to us about Enterprise</a> — on-prem, SLA, audit reports, dedicated success manager.
+          Need more? <a href="/sign-up" className="text-accent hover:underline">Talk to us about Enterprise</a> — on-prem, SLA, audit reports, dedicated success manager.
         </p>
       </div>
     </section>

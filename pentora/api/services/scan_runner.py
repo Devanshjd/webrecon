@@ -4,10 +4,29 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-# add the sibling webrecon path so we can import it
-_WEBRECON_DIR = Path(__file__).resolve().parents[3] / "webrecon"
-if str(_WEBRECON_DIR.parent) not in sys.path:
-    sys.path.insert(0, str(_WEBRECON_DIR.parent))
+# Locate the webrecon module and add its parent to sys.path.
+# Two supported layouts:
+#   A) sibling      —  /workspace/webrecon/  and  /workspace/pentora/api/services/scan_runner.py
+#   B) nested       —  /workspace/webrecon/ (repo root, and also the module) with /workspace/webrecon/pentora/api/...
+_this = Path(__file__).resolve()
+
+def _find_webrecon() -> Path | None:
+    # Walk up looking for a directory named 'webrecon' that contains core/scanner.py.
+    for anc in _this.parents:
+        # sibling case: check for `webrecon/` next to any ancestor
+        candidate = anc / "webrecon"
+        if candidate.is_dir() and (candidate / "core" / "scanner.py").is_file():
+            return candidate
+        # nested case: this ancestor itself is the webrecon module folder
+        if anc.name == "webrecon" and (anc / "core" / "scanner.py").is_file():
+            return anc
+    return None
+
+_WEBRECON = _find_webrecon()
+if _WEBRECON is None:
+    raise ImportError("could not locate webrecon module — expected a 'webrecon' folder with core/scanner.py")
+if str(_WEBRECON.parent) not in sys.path:
+    sys.path.insert(0, str(_WEBRECON.parent))
 
 from webrecon.core.scanner import Scanner  # noqa: E402
 from webrecon.modules import ALL_MODULES, MODULES_BY_NAME  # noqa: E402

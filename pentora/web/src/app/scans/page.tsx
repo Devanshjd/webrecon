@@ -4,7 +4,7 @@ import Link from "next/link";
 import AppShell from "@/components/app/AppShell";
 import { Card } from "@/components/app/Card";
 import { api, type Scan } from "@/lib/api";
-import { StateChip, RiskChip } from "../dashboard/page";
+import { StateChip, RiskChip } from "@/components/app/Chips";
 
 export default function ScansPage() {
   const [scans, setScans] = useState<Scan[] | null>(null);

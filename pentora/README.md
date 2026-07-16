@@ -2,6 +2,8 @@
 
 Continuous web security testing — SaaS product built on top of the [webrecon](https://github.com/Devanshjd/webrecon) scan engine.
 
+> 🚀 **To deploy for free** → see [DEPLOY.md](DEPLOY.md). The whole stack runs on Vercel + Render + Neon + Clerk + Resend free tiers, $0 while you're getting started.
+
 ## What's in here
 
 ```

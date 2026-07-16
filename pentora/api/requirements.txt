@@ -11,3 +11,4 @@ dnspython>=2.6
 beautifulsoup4>=4.12
 rich>=13.7
 cryptography>=42.0
+pyyaml>=6.0

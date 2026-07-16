@@ -2,6 +2,18 @@
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
+// Grab a Clerk session token via the global that Clerk exposes when initialised.
+async function getClerkToken(): Promise<string | null> {
+  if (typeof window === "undefined") return null;
+  const w = window as any;
+  try {
+    const t = await w?.Clerk?.session?.getToken?.();
+    return t || null;
+  } catch {
+    return null;
+  }
+}
+
 function getDevUser(): string | null {
   if (typeof window === "undefined") return null;
   return localStorage.getItem("pentora_dev_user");
@@ -17,8 +29,13 @@ export function clearDevUser() {
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const dev = getDevUser();
-  if (dev) headers["X-Dev-User"] = dev;
+  const token = await getClerkToken();
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  } else {
+    const dev = getDevUser();
+    if (dev) headers["X-Dev-User"] = dev;
+  }
   const r = await fetch(`${API_BASE}${path}`, {
     method,
     headers,

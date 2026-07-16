@@ -5,6 +5,12 @@ import { useEffect, useState } from "react";
 import { Shield, LayoutDashboard, Target, ScanLine, Key, CreditCard, LogOut, Settings as SettingsIcon, Users, Bell, Menu, X } from "lucide-react";
 import { api, clearDevUser, type UserMe } from "@/lib/api";
 
+async function signOut(): Promise<void> {
+  const w = typeof window !== "undefined" ? (window as any) : null;
+  clearDevUser();
+  try { await w?.Clerk?.signOut?.(); } catch {}
+}
+
 const NAV = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/targets",   label: "Targets",   icon: Target },
@@ -79,7 +85,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <div className="truncate font-medium text-ink-100">{me.name || me.email}</div>
           <div className="truncate text-ink-500">{me.email}</div>
         </div>
-        <button onClick={() => { clearDevUser(); router.push("/"); }}
+        <button onClick={async () => { await signOut(); router.push("/"); }}
           className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-300 transition hover:bg-white/5 hover:text-ink-100">
           <LogOut className="h-4 w-4" /> Sign out
         </button>

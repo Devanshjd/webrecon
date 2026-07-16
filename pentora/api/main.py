@@ -6,6 +6,7 @@ from .config import settings
 from .db import init_db
 from .routers import me, targets, scans, apikeys, billing, org
 from .services.scheduler import loop as scheduler_loop
+from .services.scan_runner import resume_orphans
 
 
 app = FastAPI(title="Pentora API", version="0.1.0")
@@ -22,6 +23,7 @@ app.add_middleware(
 @app.on_event("startup")
 async def on_startup():
     init_db()
+    await resume_orphans()
     asyncio.create_task(scheduler_loop())
 
 

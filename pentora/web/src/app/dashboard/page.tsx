@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import AppShell from "@/components/app/AppShell";
-import { Card, CardHeader, SevBadge, Btn } from "@/components/app/Card";
+import { Card, CardHeader, Btn } from "@/components/app/Card";
+import { StateChip, RiskChip } from "@/components/app/Chips";
 import { api, type Scan, type Target } from "@/lib/api";
 import { ArrowRight, AlertTriangle, ShieldCheck } from "lucide-react";
 
@@ -98,17 +99,3 @@ function Stat({ label, value, sub, accent }: { label: string; value: string; sub
   );
 }
 
-export function StateChip({ state }: { state: string }) {
-  const cls = {
-    queued:  "bg-ink-700 text-ink-300",
-    running: "bg-yellow-500/20 text-yellow-300 animate-pulse",
-    done:    "bg-emerald-500/20 text-emerald-300",
-    error:   "bg-red-500/20 text-red-300",
-  }[state] || "bg-ink-700 text-ink-300";
-  return <span className={`rounded px-2 py-0.5 text-xs font-medium ${cls}`}>{state}</span>;
-}
-
-export function RiskChip({ risk }: { risk: number }) {
-  const sev = risk >= 9 ? "Critical" : risk >= 7 ? "High" : risk >= 5 ? "Medium" : risk > 0 ? "Low" : "Info";
-  return <SevBadge sev={sev} />;
-}

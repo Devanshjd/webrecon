@@ -1,0 +1,55 @@
+# Render blueprint — deploy the Pentora API as a free web service.
+# Frontend is on Vercel. Database is on Neon (external — free tier).
+#
+# Deploy with:  https://render.com/deploy
+# Or in the Render dashboard: New + → Blueprint → point to this repo.
+#
+# Env vars marked `sync: false` prompt you at deploy time.
+services:
+  - type: web
+    name: pentora-api
+    runtime: python
+    plan: free
+    rootDir: pentora
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: DEV_MODE
+        value: "false"
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+
+      # Postgres from Neon (https://neon.tech) — paste your connection string here or set at deploy
+      - key: DATABASE_URL
+        sync: false
+
+      # Public URL of your frontend (Vercel deployment)
+      - key: FRONTEND_URL
+        sync: false
+
+      # Clerk (https://dashboard.clerk.com → API keys)
+      - key: CLERK_JWT_ISSUER
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: CLERK_WEBHOOK_SECRET
+        sync: false
+
+      # Stripe (dashboard.stripe.com → Developers → API keys)
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_STARTER
+        sync: false
+      - key: STRIPE_PRICE_PRO
+        sync: false
+      - key: STRIPE_PRICE_TEAM
+        sync: false
+
+      # Email — Resend (https://resend.com/api-keys). Optional: fall back to SMTP.
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: "Pentora <no-reply@pentora.io>"

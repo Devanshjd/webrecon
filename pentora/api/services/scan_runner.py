@@ -83,3 +83,28 @@ async def run_scan(scan_id: int):
 def kick_off(scan_id: int):
     """Schedule a scan to run in the background (FastAPI BackgroundTasks-friendly)."""
     asyncio.create_task(run_scan(scan_id))
+
+
+async def resume_orphans():
+    """Called on API startup — recovers scans that were mid-flight when the process died.
+
+    - anything 'running' is presumed dead (we can't resume a scanner) → mark 'error'
+    - anything 'queued' gets re-dispatched
+    """
+    db = SessionLocal()
+    try:
+        orphans = db.query(models.Scan).filter(models.Scan.state == "running").all()
+        for s in orphans:
+            s.state = "error"
+            s.error = "process restarted mid-scan; results discarded"
+            s.finished_at = datetime.utcnow()
+        db.commit()
+
+        queued = db.query(models.Scan).filter(models.Scan.state == "queued").all()
+        queued_ids = [s.id for s in queued]
+    finally:
+        db.close()
+
+    for sid in queued_ids:
+        asyncio.create_task(run_scan(sid))
+    return {"errored": len(orphans), "requeued": len(queued_ids)}

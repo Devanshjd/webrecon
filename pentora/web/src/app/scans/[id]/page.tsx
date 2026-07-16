@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import AppShell from "@/components/app/AppShell";
 import { Card, CardHeader, SevBadge, Btn } from "@/components/app/Card";
 import { api, type ScanDetail } from "@/lib/api";
-import { StateChip, RiskChip } from "../../dashboard/page";
+import { StateChip, RiskChip } from "@/components/app/Chips";
 import { Download, Filter } from "lucide-react";
 
 const SEV_ORDER = ["Critical", "High", "Medium", "Low", "Info"];

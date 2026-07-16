@@ -4,10 +4,34 @@ import { useState } from "react";
 import Link from "next/link";
 import { Shield } from "lucide-react";
 import { setDevUser } from "@/lib/api";
+import { SignUp } from "@clerk/nextjs";
 
-export default function SignUp() {
+const CLERK_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+export default function SignUpPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+
+  if (CLERK_KEY) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-ink-950 px-6 py-12">
+        <div>
+          <Link href="/" className="mb-8 flex items-center justify-center gap-2">
+            <Shield className="h-6 w-6 text-accent" strokeWidth={2.4} />
+            <span className="text-xl font-semibold">Pentora</span>
+          </Link>
+          <SignUp
+            path="/sign-up"
+            routing="path"
+            signInUrl="/sign-in"
+            fallbackRedirectUrl="/dashboard"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // dev fallback
   return (
     <div className="flex min-h-screen items-center justify-center bg-ink-950 px-6">
       <div className="w-full max-w-sm">
@@ -22,11 +46,9 @@ export default function SignUp() {
             onSubmit={e => { e.preventDefault(); if (email) { setDevUser(email); router.push("/dashboard"); } }}
             className="mt-6 space-y-3"
           >
-            <input
-              required type="email" placeholder="you@company.com"
+            <input required type="email" placeholder="you@company.com"
               value={email} onChange={e => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-ink-950 px-4 py-3 outline-none focus:border-accent"
-            />
+              className="w-full rounded-lg border border-white/10 bg-ink-950 px-4 py-3 outline-none focus:border-accent" />
             <button className="w-full rounded-lg bg-accent py-3 font-semibold text-ink-950 transition hover:bg-accent-glow">
               Create account
             </button>

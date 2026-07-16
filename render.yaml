@@ -7,17 +7,3 @@ services:
     rootDir: pentora
     buildCommand: pip install -r api/requirements.txt
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /healthz
-    envVars:
-      - key: DEV_MODE
-        value: "false"
-      - key: DATABASE_URL
-        sync: false
-      - key: FRONTEND_URL
-        sync: false
-      - key: CLERK_JWT_ISSUER
-        sync: false
-      - key: CLERK_SECRET_KEY
-        sync: false
-      - key: RESEND_API_KEY
-        sync: false

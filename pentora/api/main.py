@@ -11,9 +11,19 @@ from .services.scan_runner import resume_orphans
 
 app = FastAPI(title="Pentora API", version="0.1.0")
 
+# CORS: always allow the configured frontend, localhost dev, plus any *.github.io
+# / *.vercel.app / *.pages.dev / *.trycloudflare.com so demo hosts Just Work.
+_STATIC_ORIGINS = [
+    settings.frontend_url,
+    "http://localhost:3001",
+    "http://localhost:3000",
+]
+_ORIGIN_REGEX = r"^https://[a-zA-Z0-9-]+\.(github\.io|vercel\.app|pages\.dev|trycloudflare\.com|hf\.space)$"
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url, "http://localhost:3001", "http://localhost:3000"],
+    allow_origins=[o for o in _STATIC_ORIGINS if o],
+    allow_origin_regex=_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

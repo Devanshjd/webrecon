@@ -1,0 +1,41 @@
+# Fly.io deploy config for the Pentora API.
+# Frontend lives on GitHub Pages / Vercel; this only serves the FastAPI backend.
+#
+# First-time setup:
+#   fly auth signup      (or `fly auth login` if you already have an account)
+#   fly launch --no-deploy   (creates the app; keep the generated name or pass --name)
+#   fly secrets set \
+#       DATABASE_URL=... \
+#       FRONTEND_URL=... \
+#       CLERK_JWT_ISSUER=... \
+#       CLERK_SECRET_KEY=... \
+#       RESEND_API_KEY=...
+#   fly deploy
+
+app = "pentora-api"
+primary_region = "lhr"          # London — near Neon (eu-west-2)
+
+[build]
+  dockerfile = "pentora/Dockerfile"
+
+[env]
+  PORT = "8000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"    # scale to zero when idle (free tier)
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "get"
+    path = "/healthz"
+    protocol = "http"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

@@ -43,8 +43,10 @@ jobs:
         env:
           # repo name — GitHub Pages serves at /<repo>/
           BASE_PATH: /webrecon
-          # empty so any accidentally-shipped API calls point nowhere (fail fast)
-          NEXT_PUBLIC_API_URL: ""
+          # Point at your deployed API (e.g. https://pentora-api.fly.dev).
+          # Set as repository variable `PENTORA_API_URL` at
+          # https://github.com/Devanshjd/webrecon/settings/variables/actions
+          NEXT_PUBLIC_API_URL: ${{ vars.PENTORA_API_URL }}
 
       - uses: actions/configure-pages@v5
 
